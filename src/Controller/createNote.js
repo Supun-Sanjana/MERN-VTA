@@ -67,3 +67,18 @@ export function updateNote(req, res) {
         res.status(500).json({ message: "Server error" });
     });
 }
+
+//delete note
+export function deleteNote(req,res){
+    const title = req.params.title;
+
+    Note.findOneAndDelete({title}).then(
+        ()=>{
+            res.status(200).json({
+                message:"Note deleted"
+            })
+        }
+    ).catch((err)=>{
+        console.log(err.message);
+    })
+}
